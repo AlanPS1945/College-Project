@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card {
+      border: none;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease-in-out;
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    h3 {
+      font-weight: 600;
+      color: #2d3436;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input, select {
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #dcdde1;
+      transition: all 0.2s ease-in-out;
+    }
+
+    input:focus, select:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.2);
+    }
+
+    .btn-custom {
+      border: none;
+      font-weight: 500;
+      padding: 10px 25px;
+      border-radius: 10px;
+      transition: 0.3s;
+      color: white;
+    }
+
+    .btn-add {
+      background: linear-gradient(90deg, #0984e3, #6c5ce7);
+    }
+
+    .btn-add:hover {
+      background: linear-gradient(90deg, #6c5ce7, #0984e3);
+      transform: scale(1.03);
+    }
+
+    .btn-view {
+      background: linear-gradient(90deg, #00b894, #00cec9);
+    }
+
+    .btn-view:hover {
+      background: linear-gradient(90deg, #00cec9, #00b894);
+      transform: scale(1.03);
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+.back-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #4c3bd2;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #341f97;
+      transform: translateY(-3px);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container py-4">
+    <div class="card mx-auto">
+      <h3 class="text-center mb-4">Add Student</h3>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-success alert-dismissible fade show text-center" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" class="form-control mb-3" placeholder="Enter student name" required>
+        <input type="number" name="age" class="form-control mb-3" placeholder="Enter student age" required>
+        <input type="text" name="address" class="form-control mb-3" placeholder="Enter address" required>
+        <input type="date" name="date" class="form-control mb-3" required>
+
+        <select name="course" class="form-select mb-4" required>
+          <option value="">Select Course</option>
+          {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.coursename }}</option>
+          {% endfor %}
+        </select>
+
+        <div class="button-group">
+          <button type="submit" class="btn-custom btn-add w-50 me-2">Add Student</button>
+          <a href="{% url 'show_student' %}" class="btn-custom btn-view w-50 ms-2 text-center text-decoration-none">View Students</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <a href="{% url 'admin_dashboard' %}" class="back-btn">Back</a>
+
+</body>
+</html>

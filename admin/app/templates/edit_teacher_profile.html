@@ -1,0 +1,277 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    h3 {
+      font-weight: 600;
+      text-align: center;
+      color: #2d3436;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    input, select {
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #dcdde1;
+    }
+
+    input:focus, select:focus {
+      border-color: #6a11cb;
+      box-shadow: 0 0 5px rgba(106,17,203,0.3);
+      outline:none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #2575fc, #6a11cb);
+      border:none;
+      font-weight:500;
+      border-radius:10px;
+      padding:10px;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      transform: scale(1.03);
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color:#6a11cb;
+      color:white;
+      border:none;
+      border-radius:50px;
+      font-size:14px;
+      font-weight:500;
+      text-decoration:none;
+      padding: 6px 20px;
+      transition:0.3s;
+    }
+
+    .back-btn:hover {
+      background-color:#341f97;
+      transform: translateY(-2px);
+      color:#fff;
+    }
+
+    img {
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .error-message {
+      color:red;
+      font-size:0.9em;
+      margin-top:5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h3>Edit Profile</h3>
+  <form method="POST" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    <div class="text-center mb-3">
+      {% if teacher.image %}
+        <img src="{{ teacher.image.url }}" alt="Teacher Image" width="100" height="100">
+      {% else %}
+        <img src="{% static 'default_teacher.png' %}" alt="No Image" width="100" height="100">
+      {% endif %}
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <input type="text" name="firstname" class="form-control" placeholder="First Name" value="{{ teacher.firstname }}" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <input type="text" name="lastname" class="form-control" placeholder="Last Name" value="{{ teacher.lastname }}" required>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <input type="text" name="username" class="form-control" placeholder="Username" value="{{ teacher.username }}" required>
+    </div>
+
+    <div class="mb-3">
+      <input type="email" name="email" class="form-control" placeholder="Email" value="{{ teacher.email }}" required>
+    </div>
+
+    <div class="mb-3">
+      <input type="text" name="phone" class="form-control" placeholder="Phone Number" value="{{ teacher.phone }}" required>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <input type="number" name="age" class="form-control" placeholder="Age" value="{{ teacher.age }}" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <input type="text" name="address" class="form-control" placeholder="Address" value="{{ teacher.address }}" required>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <select name="course" class="form-select" required>
+        <option value="">Select Course</option>
+        {% for course in courses %}
+          <option value="{{ course.id }}" {% if teacher.course.id == course.id %}selected{% endif %}>{{ course.coursename }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <input type="file" name="image" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Profile</button>
+  </form>
+
+  <div class="d-flex justify-content-center mt-3">
+    <a href="{% url 'profile' %}" class="back-btn">Back</a>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.querySelector("form");
+
+  form.addEventListener("submit", function(event) {
+    let isValid = true;
+
+    // Remove existing error messages
+    document.querySelectorAll(".error-message").forEach(e => e.remove());
+
+    // First Name
+    const firstname = form.firstname;
+    if (firstname.value.trim() === "") {
+      showError(firstname, "First name is required.");
+      isValid = false;
+    }
+
+    // Last Name
+    const lastname = form.lastname;
+    if (lastname.value.trim() === "") {
+      showError(lastname, "Last name is required.");
+      isValid = false;
+    }
+
+    // Username
+     const username = form.username;
+     if (username.value.trim() === "") {
+       showError(username, "Username is required.");
+       isValid = false;
+       } 
+      // else {
+    //    // Example check: Replace this with AJAX call to check in DB if needed
+    //   const existingUsernames = ["john", "teacher123"]; // Mock existing usernames
+    //    if (existingUsernames.includes(username.value.trim().toLowerCase())) {
+    //     showError(username, "Username already exists.");
+    //      isValid = false;
+    //    }
+    // }
+
+    // Email
+            const email = form.email;
+        if (email.value.trim() === "") {
+          showError(email, "Email is required.");
+          isValid = false;
+        } 
+        else if (!/^[^@]+@[^@]+\.[^@]+$/.test(email.value.trim())) {
+          showError(email, "Enter a valid email address containing '@' and domain.");
+          isValid = false;
+        } 
+        else if (!email.value.trim().toLowerCase().endsWith(".com")) {
+          showError(email, "Email must end with '.com'.");
+          isValid = false;
+        }
+
+    // Phone
+    const phone = form.phone;
+    if (phone.value.trim() === "") {
+      showError(phone, "Phone number is required.");
+      isValid = false;
+    } else if (!/^\d{10}$/.test(phone.value.trim())) {
+      showError(phone, "Phone number must be 10 digits.");
+      isValid = false;
+    }
+
+    // Age
+    const age = form.age;
+    if (age.value.trim() === "") {
+      showError(age, "Age is required.");
+      isValid = false;
+    } else if (parseInt(age.value) <= 0) {
+      showError(age, "Enter a valid age.");
+      isValid = false;
+    }
+
+    // Address
+    const address = form.address;
+    if (address.value.trim() === "") {
+      showError(address, "Address is required.");
+      isValid = false;
+    }
+
+    // Course
+    const course = form.course;
+    if (course.value === "") {
+      showError(course, "Please select a course.");
+      isValid = false;
+    }
+
+    // Image
+    const image = form.image;
+    if (!image.value && !document.querySelector("img").src.includes("teacher.image")) {
+      showError(image, "Please upload an image.");
+      isValid = false;
+    }
+
+    if (!isValid) {
+      event.preventDefault();
+    }
+
+    // Function to show error message
+    function showError(element, message) {
+      const error = document.createElement("div");
+      error.classList.add("error-message");
+      error.innerText = message;
+      element.parentNode.appendChild(error);
+    }
+  });
+});
+</script>
+
+
+
+</body>
+</html>

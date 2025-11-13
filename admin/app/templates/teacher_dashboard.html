@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav.navbar {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #fff !important;
+      letter-spacing: 1px;
+      margin-right: auto;
+    }
+
+    .navbar-nav .nav-link {
+      color: #f0f0f0 !important;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #ffd369 !important;
+    }
+
+    .logout-btn {
+      background-color: #ff4d4d;
+      border: none;
+      color: white;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 6px 18px;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: #e63939;
+      transform: scale(1.05);
+    }
+
+    /* Hero Section */
+.hero-section {
+  position: relative;
+  background: url('https://images.pexels.com/photos/301926/pexels-photo-301926.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1920') 
+              no-repeat center center/cover;
+  height: 80vh;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  justify-content: flex-start;   /* start vertically */
+  align-items: center;           /* center horizontally */
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+.hero-content {
+  position: absolute;
+  top: 120px;                    /* move text down from top */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  max-width: 700px;
+  font-size: 1.1rem;
+  color: #eee;
+  margin: 0 auto;
+}
+
+
+    /* Teaching Info Section */
+    .teaching-section {
+      background: #f9f9f9;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .teaching-section h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .teaching-section p {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      color: #555;
+      font-size: 1.05rem;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .teach-card {
+      background: #fff;
+      border-radius: 20px;
+      width: 260px;
+      padding: 25px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .teach-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .teach-card img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 15px;
+    }
+
+    .teach-card h4 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .teach-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      width: 100%;
+      font-size: 0.9rem;
+      color: #ddd;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 15px 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="{% url 'teacher_dashboard' %}">Teacher Portal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="{% url 'teacher_dashboard' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">View Profile</a></li>
+          <li class="nav-item ms-3">
+            <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="logout-btn">Logout</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome, {{ teacher.firstname }} 👋</h1>
+      <p>Manage your teaching work easily — stay organized, track students, and manage your lessons efficiently.</p>
+    </div>
+  </section>
+
+  <!-- Teaching Info Section -->
+  <section class="teaching-section">
+    <h2>Empowering Teachers Through Technology</h2>
+    <p>
+      The Teacher Portal helps educators streamline their daily activities — from managing classes and students to planning lessons and tracking progress. 
+      It’s built to make teaching simpler, smarter, and more effective.
+    </p>
+
+    <div class="card-container">
+      <div class="teach-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Manage Students">
+        <h4>Student Management</h4>
+        <p>Easily view, edit, and track student details to stay informed and organized.</p>
+      </div>
+
+      <div class="teach-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3062/3062643.png" alt="Lesson Plans">
+        <h4>Lesson Planning</h4>
+        <p>Create structured lesson plans and manage course materials efficiently.</p>
+      </div>
+
+      <div class="teach-card">
+        <<img src="https://cdn-icons-png.flaticon.com/512/4149/4149647.png" alt="Performance Tracking">
+        <h4>Performance Tracking</h4>
+        <p>Monitor student performance and progress to enhance teaching outcomes.</p>
+      </div>
+
+      <div class="teach-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828427.png" alt="Reports">
+        <h4>Reports & Insights</h4>
+        <p>Generate and analyze reports to evaluate progress and improve efficiency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; {{ current_year }} Teacher Portal | Contact: 
+    <a href="mailto:support@teacherportal.com">support@teacherportal.com</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
